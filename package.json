@@ -3,7 +3,7 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
-  "description": "Turn a PowerPoint deck into a ready-to-run show for Resolume Arena, Mitti 3 and Showmotion: PowerPoint renders every slide with its builds, ffmpeg encodes, deckhand writes the show file.",
+  "description": "Turn a PowerPoint deck into a ready-to-run show for Resolume Arena, Mitti 3, Mitti 2, Millumin, QLab 5 and Showmotion: PowerPoint renders every slide with its builds, ffmpeg encodes, deckhand writes the show file.",
   "license": "MIT",
   "scripts": {
     "dev": "vite",

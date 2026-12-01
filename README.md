@@ -2,11 +2,12 @@
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. Tested on one Mac (PowerPoint for Mac
-> 16.112.3, Resolume Arena 7.29, Mitti 3.0.0, Millumin 5.14, Showmotion 1.20) with a small test deck; not yet
+> 16.112.3, Resolume Arena 7.29, Mitti 3.0.0, Mitti 2.8.19, Millumin 5.14, QLab 5.5.10,
+> Showmotion 1.20) with a small test deck; not yet
 > run on a real show.
 
-Turn a PowerPoint deck into a ready-to-run show for **Resolume Arena**, **Mitti 3**,
-**Millumin** and **Showmotion**: one cue per slide, with the slide's builds and animations, its dissolve, its
+Turn a PowerPoint deck into a ready-to-run show for **Resolume Arena**, **Mitti 3**, **Mitti 2**,
+**Millumin**, **QLab 5** and **Showmotion**: one cue per slide, with the slide's builds and animations, its dissolve, its
 notes, and the clip holding on its last frame until you go on.
 
 PowerPoint itself draws every slide (its own movie export, driven over AppleScript), so builds,
@@ -24,6 +25,10 @@ My-Deck/
   My-Deck.avc         Resolume Arena composition: one layer, one column per slide
   My-Deck.mitti3      Mitti 3 project: one cue per slide, notes included
   My-Deck.millumin    Millumin 5 project: one Dashboard column per slide, notes included
+  My-Deck.mitti2      Mitti 2 project: one cue per slide, notes included
+  My-Deck (build in QLab).applescript
+                      builds the QLab 5 workspace: make a new workspace, run it, and it saves
+                      My-Deck.qlab5 beside itself
   CUES.csv            cue, slide, title, file, kind, transition, notes
 ```
 
@@ -33,12 +38,12 @@ slide; a show of more than 64 slides is split into several grids).
 
 How each app plays a slide:
 
-| | Arena | Mitti 3 | Millumin | Showmotion |
-|---|---|---|---|---|
-| Clip | Play Once & Hold | holds its last frame until GO | plays once, freezes on its last frame | video cell, hold |
-| Still | PNG clip | looping still until GO | image media | image cell |
-| Dissolve | the layer's transition (one per layer) | per cue | per column | the layer's (one per layer) |
-| Slide that moves on by itself | waits for the next column | plays its time and goes on | a clip auto-follows to the next column; a still waits | column autopilot (not yet checked in Showmotion) |
+| | Arena | Mitti 3 | Mitti 2 | Millumin | QLab 5 | Showmotion |
+|---|---|---|---|---|---|---|
+| Clip | Play Once & Hold | holds its last frame until GO | pause at end | plays once, freezes on its last frame | hold at end | video cell, hold |
+| Still | PNG clip | looping still until GO | image cue, pause at end | image media | Video cue on the PNG | image cell |
+| Dissolve | the layer's transition (one per layer) | per cue | on every GO or none (one length) | per column | per cue (fade and stop others) | the layer's (one per layer) |
+| Slide that moves on by itself | waits for the next column | plays its time and goes on | plays through into the next cue | a clip auto-follows to the next column; a still waits | auto-continue | column autopilot (not yet checked in Showmotion) |
 
 ## Install and run
 
@@ -58,7 +63,7 @@ npm run app
 Or from a terminal, the same pipeline:
 
 ```bash
-node cli/deckhand.ts "My Deck.pptx" ~/Movies/deckhand --arena --mitti3 --millumin --showmotion
+node cli/deckhand.ts "My Deck.pptx" ~/Movies/deckhand --arena --mitti3 --mitti2 --millumin --qlab --showmotion
 ```
 
 ```bash
@@ -80,8 +85,15 @@ isn't touched. If deckhand had to start PowerPoint, it quits it again afterwards
   every slide is rendered at 1080p and ffmpeg scales it to the size you ask for. A 4K export is
   an upscale.
 - **One transition per layer** in Arena and Showmotion: every slide dissolves in the deck's most
-  common transition time, and deckhand says so. Mitti and Millumin keep each slide's own. Every PowerPoint
+  common transition time, and deckhand says so. Mitti 3, Millumin and QLab keep each slide's own. Every PowerPoint
   transition becomes a dissolve of the same length.
+- **Mitti 2 dissolves on every GO or on none**, all at one length: if any slide dissolves, every
+  slide does (`playCueAtIndexForceCut` still cuts). A show of more than 150 slides is split into
+  projects (`My-Deck 1 of 2.mitti2`…), because Mitti 2 goes wrong past a few hundred cues.
+- **QLab can't make a workspace from a script**, so the QLab target is a script you run in a new,
+  empty workspace (File ▸ New Workspace; it refuses one that has cues). Patch the video stage to
+  your output afterwards. Dissolves work by putting each cue a layer below the last, so past 999
+  slides the rest share the bottom layer and cut.
 - **Millumin projects have no output set up** (the project is made from a template, and a show
   shouldn't take over a screen when it opens), and their canvas is 1920 × 1080: add your output
   and change the canvas in Millumin if you need to.

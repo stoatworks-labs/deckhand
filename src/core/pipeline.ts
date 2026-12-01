@@ -7,6 +7,8 @@
 //   <deck>.avc             Resolume Arena composition
 //   <deck>.mitti3/         Mitti 3 project
 //   <deck>.millumin        Millumin 5 project
+//   <deck>.mitti2          Mitti 2 project (several, "1 of n", for long shows)
+//   <deck> (build in QLab).applescript   builds the QLab 5 workspace
 //   CUES.csv               the cue list: number, slide, title, file, transition, notes
 // Showmotion's grids and a copy of the media go into its library instead,
 // because it only reads media from there.
@@ -18,6 +20,8 @@ import { makePlan, type Options, type Plan } from './plan.ts'
 import { probeDuration, Session } from './powerpoint.ts'
 import { arenaComposition } from './writers/arena.ts'
 import { milluminProject } from './writers/millumin.ts'
+import { mitti2Projects } from './writers/mitti2.ts'
+import { qlabScript } from './writers/qlab.ts'
 import { HOLD_PNG, mitti3Project, needsHold } from './writers/mitti3.ts'
 import { showmotionGrids } from './writers/showmotion.ts'
 
@@ -117,6 +121,20 @@ export async function exportShow(
     const path = join(showDir, `${plan.slug}.millumin`)
     await host.writeFile(path, bytes)
     files.push(path)
+    notes.push(...n)
+  }
+  if (options.mitti2) {
+    const { projects, notes: n } = mitti2Projects({ plan, mediaDir, durations })
+    for (const [name, bytes] of projects) {
+      const path = join(showDir, `${name}.mitti2`)
+      await host.writeFile(path, bytes)
+      files.push(path)
+    }
+    notes.push(...n)
+  }
+  if (options.qlab) {
+    const { name, script, notes: n } = qlabScript({ plan, mediaDir, showDir, durations })
+    await write(host, join(showDir, name), script, files)
     notes.push(...n)
   }
   if (options.showmotion) {

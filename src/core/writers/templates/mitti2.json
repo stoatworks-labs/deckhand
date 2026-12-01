@@ -1,0 +1,202 @@
+{
+ "preferences": {
+  "defaultTransitionDurationPopup": "1",
+  "jumpBehaviour": 1,
+  "defaultTransition": "Dissolve",
+  "defaultToggleFadeIn": false,
+  "dmxSubNetPopup": "0",
+  "startTime": "00:00:00:00",
+  "dmxStartStopField": "",
+  "alwaysOnTop": false,
+  "defaultFadeDurationPopup": "1",
+  "dmxUniversePopup": "0",
+  "loopButton": false,
+  "oscFeedbackTargetPopup": "Custom",
+  "midiStopField": "",
+  "midiMainFaderField": "",
+  "dmxPreviousField": "",
+  "audioOutputData": {
+   "mainVolumeSlider": {
+    "$real": 1.0
+   },
+   "audioChannelsView": {
+    "playerChannelCount": 2,
+    "channelMapping": [
+     1,
+     2
+    ]
+   },
+   "audioChannels": "Stereo",
+   "audioDevicesPopup": "System's Default",
+   "audioDelay": 0
+  },
+  "globalTransitionButton": true,
+  "dmxMainFaderField": "",
+  "oscFeedbackTargetIP": "127.0.0.1",
+  "leftViewMaxWidth": {
+   "$real": 472.0
+  },
+  "dmxNextField": "",
+  "waveformViewButton": true,
+  "defaultToggleAudio": true,
+  "defaultTogglePauseAtBeginning": false,
+  "leftViewButton": true,
+  "rightViewButton": true,
+  "dmxSourcePopup": "Disable",
+  "mtcSource": "To Mitti",
+  "defaultNonMovieCueDuration": {
+   "$real": 2.0
+  },
+  "midiNextField": "",
+  "nmcManager": {
+   "serversPopup": "Disabled",
+   "enableButton": false
+  },
+  "midiPreviousField": "",
+  "freewheel": "10",
+  "smpteFormat": 3,
+  "rightViewMaxWidth": {
+   "$real": 346.0
+  },
+  "defaultToggleTransition": false,
+  "masterSlider": {
+   "$real": 1.0
+  },
+  "ltcSource": "Disabled",
+  "mscSource": "To Mitti",
+  "defaultToggleFadeOut": false,
+  "midiSource": "To Mitti",
+  "mmcSource": "To Mitti",
+  "oscFeedbackTargetPort": "51001",
+  "defaultTogglePauseAtEnd": true,
+  "defaultToggleLoop": false,
+  "ltcSourceChannel": "None",
+  "midiStartField": "",
+  "mainWindowFrame": "{{0, 0}, {1440, 900}}",
+  "oscEnableButton": true
+ },
+ "videoOutputSettings": {
+  "outputs": {
+   "1": {
+    "edgeBlendEnabled": false,
+    "index": 1,
+    "colorMatteEnabled": false,
+    "orientation": 0,
+    "frame": "{{0, 0}, {1920, 1080}}",
+    "warpMode": 0,
+    "screenName": "NDI™",
+    "videoOutputType": 30,
+    "timeOverlayEnabled": false,
+    "subtitlesEnabled": false,
+    "edgeBlendSettings": {
+     "$data": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIA/AACAPwAAgD8AAIA/"
+    },
+    "cornerCoords": {
+     "$data": "AACAvwAAgD8AAIA/AACAPwAAgL8AAIC/AACAPwAAgL8="
+    },
+    "videoOutputFormatString": "P216 - 30fps",
+    "decklinkKeyer": "None",
+    "screenInfo": {
+     "$data": "AAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "enableSpanMode": false
+   }
+  },
+  "screensCols": 1,
+  "edgeBlendEnableButton": false,
+  "testCardButton": false,
+  "renderResolution": "1920 x 1080",
+  "screensRows": 1,
+  "spanModeButton": false
+ },
+ "atemIntegrationSettings": {
+  "selectedATEMTitle": "Disabled",
+  "ATEMOnPauseAtEndBehaviour_Method": 0,
+  "ATEMOnPauseAtEndBehaviour": 0,
+  "ATEMOnSwitchBehaviour": 0
+ },
+ "ndiIntegrationSettings": {
+  "NDIIntegrationEnabledButton": false,
+  "NDIOnSwitchBehaviour": 0
+ },
+ "cue": {
+  "brightness": {
+   "$real": 0.0
+  },
+  "isLooping": false,
+  "transitiontype": 10,
+  "isDeckLink": false,
+  "geometryorigin": 0,
+  "_intime": {
+   "$data": "AAAAAAAAAABYAgAAAQAAAAAAAAAAAAAA"
+  },
+  "geometryscaleh": {
+   "$real": 0.0
+  },
+  "stopatbeginning": false,
+  "collapsed": false,
+  "opacity": {
+   "$real": 1.0
+  },
+  "geometryscaley": {
+   "$real": 0.0
+  },
+  "duration": {
+   "$real": 1.0
+  },
+  "stopatend": false,
+  "autoalignduration": 0,
+  "vibrance": {
+   "$real": 0.0
+  },
+  "geometrycrop": {
+   "$data": "AAAAAAAAAAAAAAAAAAAAAA=="
+  },
+  "saturation": {
+   "$real": 0.0
+  },
+  "playbackrate": 100,
+  "volume": {
+   "$real": 1.0
+  },
+  "index": 1,
+  "loopcount": 2147483647,
+  "fadein": false,
+  "subtitletrack": -1,
+  "_outtime": {
+   "$data": "AAAAAAAAAABYAgAAAQAAAAAAAAAAAAAA"
+  },
+  "_thumbtime": {
+   "$data": "TAIAAAAAAABYAgAAAQAAAAAAAAAAAAAA"
+  },
+  "usesCustomTitleKey": false,
+  "geometryscalemode": 0,
+  "fadeout": false,
+  "contrast": {
+   "$real": 0.0
+  },
+  "hue": {
+   "$real": 0.0
+  },
+  "soundbutton": false,
+  "geometryscaleposx": {
+   "$real": 0.0
+  },
+  "gotoitemstate": false,
+  "geometryrotate": {
+   "$real": 0.0
+  },
+  "transition": false,
+  "subtitledelay": {
+   "$real": 0.0
+  },
+  "geometryscalelink": {
+   "$real": 1.0
+  },
+  "geometryscaleposy": {
+   "$real": 0.0
+  },
+  "ColorTag": 0,
+  "mediaType": 0
+ }
+}

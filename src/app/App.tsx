@@ -100,7 +100,7 @@ export function App() {
     }
   }
 
-  const targets = s.arena || s.mitti3 || s.millumin || s.showmotion
+  const targets = s.arena || s.mitti3 || s.millumin || s.mitti2 || s.qlab || s.showmotion
 
   return (
     <div className="app">
@@ -176,6 +176,12 @@ export function App() {
             </label>
             <label>
               <input type="checkbox" checked={s.millumin} onChange={(e) => set('millumin', e.target.checked)} /> Millumin 5 (.millumin)
+            </label>
+            <label>
+              <input type="checkbox" checked={s.mitti2} onChange={(e) => set('mitti2', e.target.checked)} /> Mitti 2 (.mitti2)
+            </label>
+            <label>
+              <input type="checkbox" checked={s.qlab} onChange={(e) => set('qlab', e.target.checked)} /> QLab 5 (a script that builds it)
             </label>
             <label>
               <input type="checkbox" checked={s.showmotion} onChange={(e) => set('showmotion', e.target.checked)} /> Showmotion (grid in its library)

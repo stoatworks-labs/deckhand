@@ -68,6 +68,33 @@ to run it.
 - OSC in on UDP 5000: `/millumin/action/launchColumn i` (1-based). Opening a project while one is
   open shows a sheet: quit Millumin first.
 
+## Mitti 2.8.19
+
+- A .mitti2 is an NSKeyedArchiver of plain NSDictionary/NSArray/plist values (root
+  NSMutableDictionary), written from scratch by `keyedPlain()`; settings come from
+  `writers/templates/mitti2.json` (`scripts/make-mitti2-template.py`, scrubbed: feedback IP
+  127.0.0.1, its one output NDI, no paths).
+- Cue keys are listed in `writers/mitti2.ts`. CMTimes are `<qiIq` structs; `_outtime` 0 = the end.
+  No bookmark needed: Mitti isn't sandboxed, mediaPath alone loads (verified).
+- **A cue's `transition` is "dissolve into the NEXT cue when this one ends", and Mitti clears
+  Pause at End on any cue that has it** (measured: every hold was lost on load, the show ran
+  straight through). Dissolves on GO come from `preferences.globalTransitionButton` +
+  `defaultTransitionDurationPopup` (string seconds), all or nothing. Verified with the test deck:
+  holds, stills, dissolve on GO, notes, names with `<>"`.
+- Quit Mitti before opening another project (it clears the old one a cue a second). OSC UDP
+  51000: `/mitti/playCueAtIndex i` (1-based), `/mitti/stop`.
+
+## QLab 5.5.10
+
+- Built by AppleScript, not written: a .qlab5 is QLab's own classes with cycles, and the sdef's
+  standard `make` is commented out, so there's no making a workspace. The script needs a new,
+  empty one in front and refuses otherwise. `make type "Video"` then `last item of (selected as
+  list)` is the new cue. AppleScript string escapes `\n \" \\` work in literals.
+- Dissolve = `fade and stop others` 1 (peers) over the slide's time, with each cue one layer below
+  the last (from 999): the outgoing slide fades out on top. Verified: hold at end, stills hold,
+  dissolve, only one cue left running, auto-continue, notes.
+- Test with `always audition` on (it marks the workspace edited: quit with `quit saving no`).
+
 ## Showmotion 1.20
 
 - Library `~/Documents/SHOWMOTION/media`: media by bare file name, subfolders fine, symlinks not
@@ -81,5 +108,5 @@ to run it.
 
 Unit tests cover parsing, planning and the writers' output. They prove nothing about whether an
 app opens the file or plays it right: run `node cli/deckhand.ts test/fixtures/sample.pptx <out>
---arena --mitti3 --millumin --showmotion` and play the result in each app before claiming a change works.
+--arena --mitti3 --mitti2 --millumin --qlab --showmotion` and play the result in each app before claiming a change works.
 Remove anything written into Showmotion's library afterwards.
