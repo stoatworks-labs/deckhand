@@ -13,6 +13,7 @@ export interface Options {
   outDir: string
   arena: boolean
   mitti3: boolean
+  millumin: boolean
   showmotion: boolean
   /** Showmotion's library folder (absolute). Empty: ~/Documents/SHOWMOTION/media. */
   showmotionLibrary: string
@@ -33,6 +34,7 @@ export interface Options {
 export const DEFAULTS: Omit<Options, 'outDir'> = {
   arena: true,
   mitti3: true,
+  millumin: false,
   showmotion: false,
   showmotionLibrary: '',
   codec: 'h264',

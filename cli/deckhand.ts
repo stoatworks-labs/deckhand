@@ -1,12 +1,12 @@
 // deckhand from a terminal: the same pipeline as the app.
 //
-//   node cli/deckhand.ts DECK.pptx OUTDIR [--arena] [--mitti3] [--showmotion]
+//   node cli/deckhand.ts DECK.pptx OUTDIR [--arena] [--mitti3] [--millumin] [--showmotion]
 //        [--codec h264|prores|dxv] [--size 1920x1080] [--fps 30]
 //        [--mode auto|video|still] [--clip 5] [--hidden] [--transition deck|fade|cut]
 //        [--showmotion-library DIR]
 //   node cli/deckhand.ts --list DECK.pptx
 //
-// With none of --arena/--mitti3/--showmotion, it writes Arena and Mitti 3.
+// With none of --arena/--mitti3/--millumin/--showmotion, it writes Arena and Mitti 3.
 
 import { resolve } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -20,6 +20,7 @@ const { values, positionals } = parseArgs({
     list: { type: 'boolean' },
     arena: { type: 'boolean' },
     mitti3: { type: 'boolean' },
+    millumin: { type: 'boolean' },
     showmotion: { type: 'boolean' },
     'showmotion-library': { type: 'string' },
     codec: { type: 'string' },
@@ -39,12 +40,13 @@ if (!deckPath) {
 }
 
 const [w, h] = (values.size ?? `${DEFAULTS.width}x${DEFAULTS.height}`).split('x').map(Number)
-const anyTarget = values.arena || values.mitti3 || values.showmotion
+const anyTarget = values.arena || values.mitti3 || values.millumin || values.showmotion
 const options: Options = {
   ...DEFAULTS,
   outDir: resolve(positionals[1] ?? '.'),
   arena: anyTarget ? !!values.arena : true,
   mitti3: anyTarget ? !!values.mitti3 : true,
+  millumin: !!values.millumin,
   showmotion: !!values.showmotion,
   showmotionLibrary: values['showmotion-library'] ? resolve(values['showmotion-library']) : '',
   codec: (values.codec as Codec) ?? DEFAULTS.codec,

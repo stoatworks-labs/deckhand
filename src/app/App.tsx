@@ -100,7 +100,7 @@ export function App() {
     }
   }
 
-  const targets = s.arena || s.mitti3 || s.showmotion
+  const targets = s.arena || s.mitti3 || s.millumin || s.showmotion
 
   return (
     <div className="app">
@@ -173,6 +173,9 @@ export function App() {
             </label>
             <label>
               <input type="checkbox" checked={s.mitti3} onChange={(e) => set('mitti3', e.target.checked)} /> Mitti 3 (.mitti3)
+            </label>
+            <label>
+              <input type="checkbox" checked={s.millumin} onChange={(e) => set('millumin', e.target.checked)} /> Millumin 5 (.millumin)
             </label>
             <label>
               <input type="checkbox" checked={s.showmotion} onChange={(e) => set('showmotion', e.target.checked)} /> Showmotion (grid in its library)

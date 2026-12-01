@@ -6,6 +6,7 @@
 //   media/                 one file per cue (stills as PNG, clips in the codec)
 //   <deck>.avc             Resolume Arena composition
 //   <deck>.mitti3/         Mitti 3 project
+//   <deck>.millumin        Millumin 5 project
 //   CUES.csv               the cue list: number, slide, title, file, transition, notes
 // Showmotion's grids and a copy of the media go into its library instead,
 // because it only reads media from there.
@@ -16,6 +17,7 @@ import { basename, join, type Host } from './host.ts'
 import { makePlan, type Options, type Plan } from './plan.ts'
 import { probeDuration, Session } from './powerpoint.ts'
 import { arenaComposition } from './writers/arena.ts'
+import { milluminProject } from './writers/millumin.ts'
 import { HOLD_PNG, mitti3Project, needsHold } from './writers/mitti3.ts'
 import { showmotionGrids } from './writers/showmotion.ts'
 
@@ -109,6 +111,13 @@ export async function exportShow(
       files.push(path)
     }
     for (const [rel, text] of mitti3Project({ plan, mediaDir, holdFile, frame, durations })) await write(host, join(pkg, rel), text, files)
+  }
+  if (options.millumin) {
+    const { bytes, notes: n } = milluminProject({ plan, mediaDir, projectDir: showDir, frame, durations })
+    const path = join(showDir, `${plan.slug}.millumin`)
+    await host.writeFile(path, bytes)
+    files.push(path)
+    notes.push(...n)
   }
   if (options.showmotion) {
     const lib = options.showmotionLibrary || join(await host.home(), 'Documents/SHOWMOTION/media')

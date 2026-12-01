@@ -49,6 +49,25 @@ to run it.
 - On a cold launch `open -b com.imimot.Mitti.3 x.mitti3` shows Welcome + an untitled project;
   open it again once Mitti is running. REST 127.0.0.1:51100/api, OSC UDP 51000.
 
+## Millumin 5.14
+
+- A .millumin is an NSKeyedArchiver binary plist. `bplist.ts` reads and writes binary plists,
+  `keyed.ts` copies archive objects (a port of the IHR show's millumin_archive.py).
+- The template, `writers/templates/millumin.json`, is made by `scripts/make-millumin-template.py`
+  from a project Millumin saved: one layer, a movie column, an image column, no outputs, audio on
+  BuiltInSpeakerDevice, every path, host name and device scrubbed. It is public: read the strings
+  the script prints before committing a new one. JSON tags: `$uid`, `$real` ("nan"/"inf" as
+  strings), `$data`, `$date`.
+- Strings must be objects of their own, by reference: inline they read back as nil, and a source
+  with no path stops the project loading with no dialog. Launch
+  `/Applications/Millumin5.app/Contents/MacOS/Millumin5 -ApplePersistenceIgnoreState YES x.millumin`
+  from a shell to see the exception.
+- FCMovieMedia.loopMode 1 = play once and freeze (verified); 3 = auto-follow to the next column
+  (verified). Image media hold and have no loop mode. A column's mainTransition.transitionTime
+  (ms) is its dissolve. Verified with the test deck: loads, dissolves, holds, stills, notes.
+- OSC in on UDP 5000: `/millumin/action/launchColumn i` (1-based). Opening a project while one is
+  open shows a sheet: quit Millumin first.
+
 ## Showmotion 1.20
 
 - Library `~/Documents/SHOWMOTION/media`: media by bare file name, subfolders fine, symlinks not
@@ -62,5 +81,5 @@ to run it.
 
 Unit tests cover parsing, planning and the writers' output. They prove nothing about whether an
 app opens the file or plays it right: run `node cli/deckhand.ts test/fixtures/sample.pptx <out>
---arena --mitti3 --showmotion` and play the result in each app before claiming a change works.
+--arena --mitti3 --millumin --showmotion` and play the result in each app before claiming a change works.
 Remove anything written into Showmotion's library afterwards.

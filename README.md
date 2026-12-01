@@ -2,11 +2,11 @@
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. Tested on one Mac (PowerPoint for Mac
-> 16.112.3, Resolume Arena 7.29, Mitti 3.0.0, Showmotion 1.20) with a small test deck; not yet
+> 16.112.3, Resolume Arena 7.29, Mitti 3.0.0, Millumin 5.14, Showmotion 1.20) with a small test deck; not yet
 > run on a real show.
 
-Turn a PowerPoint deck into a ready-to-run show for **Resolume Arena**, **Mitti 3** and
-**Showmotion**: one cue per slide, with the slide's builds and animations, its dissolve, its
+Turn a PowerPoint deck into a ready-to-run show for **Resolume Arena**, **Mitti 3**,
+**Millumin** and **Showmotion**: one cue per slide, with the slide's builds and animations, its dissolve, its
 notes, and the clip holding on its last frame until you go on.
 
 PowerPoint itself draws every slide (its own movie export, driven over AppleScript), so builds,
@@ -23,6 +23,7 @@ My-Deck/
   media/              one file per cue: a clip for a slide that moves, a PNG for one that doesn't
   My-Deck.avc         Resolume Arena composition: one layer, one column per slide
   My-Deck.mitti3      Mitti 3 project: one cue per slide, notes included
+  My-Deck.millumin    Millumin 5 project: one Dashboard column per slide, notes included
   CUES.csv            cue, slide, title, file, kind, transition, notes
 ```
 
@@ -32,12 +33,12 @@ slide; a show of more than 64 slides is split into several grids).
 
 How each app plays a slide:
 
-| | Arena | Mitti 3 | Showmotion |
-|---|---|---|---|
-| Clip | Play Once & Hold | holds its last frame until GO | video cell, hold |
-| Still | PNG clip | looping still until GO | image cell |
-| Dissolve | the layer's transition (one per layer) | per cue | the layer's (one per layer) |
-| Slide that moves on by itself | waits for the next column | plays its time and goes on | column autopilot (not yet checked in Showmotion) |
+| | Arena | Mitti 3 | Millumin | Showmotion |
+|---|---|---|---|---|
+| Clip | Play Once & Hold | holds its last frame until GO | plays once, freezes on its last frame | video cell, hold |
+| Still | PNG clip | looping still until GO | image media | image cell |
+| Dissolve | the layer's transition (one per layer) | per cue | per column | the layer's (one per layer) |
+| Slide that moves on by itself | waits for the next column | plays its time and goes on | a clip auto-follows to the next column; a still waits | column autopilot (not yet checked in Showmotion) |
 
 ## Install and run
 
@@ -57,7 +58,7 @@ npm run app
 Or from a terminal, the same pipeline:
 
 ```bash
-node cli/deckhand.ts "My Deck.pptx" ~/Movies/deckhand --arena --mitti3 --showmotion
+node cli/deckhand.ts "My Deck.pptx" ~/Movies/deckhand --arena --mitti3 --millumin --showmotion
 ```
 
 ```bash
@@ -79,8 +80,11 @@ isn't touched. If deckhand had to start PowerPoint, it quits it again afterwards
   every slide is rendered at 1080p and ffmpeg scales it to the size you ask for. A 4K export is
   an upscale.
 - **One transition per layer** in Arena and Showmotion: every slide dissolves in the deck's most
-  common transition time, and deckhand says so. Mitti keeps each slide's own. Every PowerPoint
+  common transition time, and deckhand says so. Mitti and Millumin keep each slide's own. Every PowerPoint
   transition becomes a dissolve of the same length.
+- **Millumin projects have no output set up** (the project is made from a template, and a show
+  shouldn't take over a screen when it opens), and their canvas is 1920 × 1080: add your output
+  and change the canvas in Millumin if you need to.
 - **No HAP**: ffmpeg's HAP encoder isn't in Homebrew's build. H.264, ProRes 422 HQ and DXV are.
 - **Click builds play straight through.** A slide's clip is the slide with every build run in
   order; there's no stop at each click (yet).
