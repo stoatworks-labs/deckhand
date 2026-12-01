@@ -1,0 +1,138 @@
+{
+  "audio": {
+    "countdown": {
+      "audioDeviceName": null,
+      "audioDeviceUID": null,
+      "enabled": false,
+      "languageID": "",
+      "muted": false,
+      "times": [
+        "-00:00:30:00",
+        "-00:00:20:00",
+        "-00:00:10:00",
+        "-00:00:05:00",
+        "-00:00:04:00",
+        "-00:00:03:00",
+        "-00:00:02:00"
+      ],
+      "voiceID": "",
+      "volume": 1
+    },
+    "delayMilliseconds": 0,
+    "device": {
+      "displayName": "System's Default + NDI & SDI",
+      "uid": null
+    },
+    "masterVolume": 1,
+    "mixChannelCount": 2,
+    "routing": {
+      "channelMapping": [
+        1,
+        2
+      ],
+      "sourceChannelCount": 2
+    },
+    "stereoDownmixEnabled": true
+  },
+  "controls": {
+    "dmx": {
+      "mainFaderCommand": "",
+      "nextCommand": "",
+      "previousCommand": "",
+      "source": "Disabled",
+      "startStopCommand": "",
+      "subnet": "0",
+      "universe": "0"
+    },
+    "midi": {
+      "mainFaderCommand": "",
+      "nextCommand": "",
+      "previousCommand": "",
+      "source": "Disabled",
+      "startCommand": "",
+      "stopCommand": ""
+    },
+    "osc": {
+      "enabled": true,
+      "feedbackAddress": "127.0.0.1",
+      "feedbackInterface": "Custom",
+      "feedbackPort": 51001
+    }
+  },
+  "integrations": {
+    "atem": {
+      "inputID": null,
+      "manualAddress": null,
+      "onProgramChange": "do-nothing",
+      "pauseAtEndInputID": null,
+      "pauseAtEndMethod": "do-nothing",
+      "switcherTitle": null,
+      "switcherUUID": null
+    },
+    "ndi": {
+      "enabled": false,
+      "onProgramChange": "do-nothing"
+    },
+    "nmc": {
+      "enabled": false,
+      "serverName": "Disabled"
+    }
+  },
+  "outputs": {
+    "blackmagicSyncEnabled": false,
+    "canvasSize": {
+      "height": 1080,
+      "width": 1920
+    },
+    "edgeBlendEnabled": false,
+    "outputs": [],
+    "screenGrid": {
+      "columns": 1,
+      "rows": 1
+    },
+    "spanModeEnabled": false,
+    "testCardEnabled": false
+  },
+  "playback": {
+    "masterVolume": 1,
+    "playlistLoopEnabled": false
+  },
+  "playlistItemDefaults": {
+    "audioEnabled": true,
+    "fadeInDurationSeconds": 1,
+    "fadeInEnabled": false,
+    "fadeOutDurationSeconds": 1,
+    "fadeOutEnabled": false,
+    "itemsCollapsed": false,
+    "jumpBehavior": "trigger",
+    "loopEnabled": false,
+    "nonMovieDurationSeconds": 2,
+    "pauseAtBeginning": false,
+    "pauseAtEnd": true,
+    "transitionDurationSeconds": 1,
+    "transitionEnabled": false,
+    "transitionStyle": "dissolve"
+  },
+  "synchronization": {
+    "freewheelFrames": 10,
+    "ltcChannel": "1",
+    "ltcSource": "Disabled",
+    "mmcSource": "Disabled",
+    "mscSource": "Disabled",
+    "mtcSource": "Disabled",
+    "playlistStartTimecode": "00:00:00:00",
+    "timecodeFormat": "30-or-29.97-non-drop"
+  },
+  "workspace": {
+    "alwaysOnTop": false,
+    "leftPanelVisible": true,
+    "mainWindowFrame": {
+      "height": 1290,
+      "width": 2056,
+      "x": 0,
+      "y": 0
+    },
+    "rightPanelVisible": true,
+    "waveformVisible": true
+  }
+}

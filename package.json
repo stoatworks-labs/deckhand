@@ -1,0 +1,37 @@
+{
+  "name": "deckhand",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Turn a PowerPoint deck into a ready-to-run show for Resolume Arena, Mitti 3 and Showmotion: PowerPoint renders every slide with its builds, ffmpeg encodes, deckhand writes the show file.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc -b",
+    "cli": "node cli/deckhand.ts",
+    "tauri": "tauri",
+    "app": "tauri dev",
+    "app:build": "tauri build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "@tauri-apps/plugin-dialog": "^2",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@xmldom/xmldom": "^0.9.8",
+    "fflate": "^0.8.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^26.4.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.5",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "~7.0.2",
+    "vite": "^8.2.2",
+    "vitest": "^5.1.0"
+  }
+}

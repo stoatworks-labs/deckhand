@@ -1,0 +1,382 @@
+{
+ "grid": {
+  "version": 1,
+  "width": 1920,
+  "height": 1080,
+  "columns": 8,
+  "autostart_mode": "selected_clips",
+  "groups": [],
+  "stack_order": [
+   "layer:grid_layer_1"
+  ],
+  "preview_panels": [
+   {
+    "id": "pvw",
+    "kind": "selected",
+    "target_id": "",
+    "layer_id": ""
+   },
+   {
+    "id": "pgm",
+    "kind": "grid",
+    "target_id": "",
+    "layer_id": ""
+   }
+  ]
+ },
+ "column": {
+  "time_trigger": {
+   "enabled": false,
+   "mode": "daily",
+   "time": "00:00",
+   "date": "",
+   "day_of_week": 1,
+   "updated_at_ms": 0
+  },
+  "autopilot": {
+   "enabled": false,
+   "target_mode": "next",
+   "target_column": 0,
+   "duration_mode": "fixed",
+   "duration_seconds": 5.0,
+   "updated_at_ms": 0
+  }
+ },
+ "layer": {
+  "id": "grid_layer_1",
+  "name": "grid_layer_1",
+  "enabled": true,
+  "opacity": 1.0,
+  "bypassed": false,
+  "ignore_column_header_trigger": false,
+  "blend_mode": "normal",
+  "transition_duration": 0.25,
+  "autopilot": {
+   "enabled": false,
+   "mode": "next",
+   "duration_mode": "seconds",
+   "duration_seconds": 5.0,
+   "duration_bars": 1,
+   "loop_count": 1,
+   "updated_at_ms": 0
+  },
+  "parameter_animations": {}
+ },
+ "slot": {
+  "id": "",
+  "autopilot_duration_seconds": 5.0,
+  "duration_clear_enabled": false,
+  "name": "",
+  "enabled": true,
+  "column": 0,
+  "opacity": 1.0,
+  "transform": {
+   "position": [
+    0.0,
+    0.0
+   ],
+   "scale": [
+    1.0,
+    1.0
+   ],
+   "rotation": 0.0
+  },
+  "aspect_ratio": 1.7777778,
+  "lock_aspect_ratio": true,
+  "fit_mode": "fit",
+  "crop": {
+   "top": 0,
+   "bottom": 0,
+   "left": 0,
+   "right": 0,
+   "layer_space": false,
+   "reference_width": 1,
+   "reference_height": 1
+  },
+  "flip": "off",
+  "effects": {
+   "capture_color_range": "auto",
+   "color_effect_order": [],
+   "operator_video_overlay": false,
+   "screen_hidden_layers": [],
+   "slice_transform": {
+    "chase": {
+     "enabled": false,
+     "pattern_id": "",
+     "player_id": "",
+     "mapping": {},
+     "transport": {
+      "clock": "bpm",
+      "duration": 0.25,
+      "direction": "forward",
+      "running": true,
+      "position": 0.0,
+      "offset": 0.0,
+      "one_shot": false
+     },
+     "amount": 1.0
+    },
+    "enabled": false,
+    "layout_id": "",
+    "slice_ids": [],
+    "mode": "fill",
+    "content_scale": 1.0,
+    "assignments": {}
+   },
+   "hsb": {
+    "enabled": false,
+    "hue": 0.0,
+    "saturation": 0.0,
+    "brightness": 0.0,
+    "contrast": 0.0,
+    "lift": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gamma": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gain": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "colorize": {
+     "enabled": false,
+     "color": [
+      1.0,
+      0.5411765,
+      0.14117648
+     ],
+     "strength": 1.0,
+     "brightness": 1.0
+    }
+   },
+   "black_key": {
+    "enabled": false,
+    "strength": 0.5,
+    "contrast": 0.5,
+    "remove_black": true,
+    "invert": false
+   },
+   "chroma_key": {
+    "enabled": false,
+    "color": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "tolerance": 0.3,
+    "softness": 0.1,
+    "spill": 0.5
+   },
+   "background_removal": {
+    "enabled": false,
+    "mode": "person",
+    "quality": "balanced",
+    "softness": 1.0,
+    "intensity": 1.0,
+    "blur": 0.0,
+    "inset": 0.0,
+    "feather": 0.0,
+    "invert": false,
+    "show_mask": false,
+    "max_fps": 0
+   },
+   "mirror": {
+    "enabled": false,
+    "mode": "off",
+    "offset_x": 0.0,
+    "offset_y": 0.0
+   },
+   "slide2d": {
+    "enabled": false,
+    "offset_x": 0.0,
+    "offset_y": 0.0
+   },
+   "blur": {
+    "enabled": false,
+    "amount": 0.0
+   },
+   "strobe": {
+    "enabled": false,
+    "color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "speed": 8.0,
+    "beat_sync": false,
+    "duration_beats": 4.0,
+    "fade": 0.0
+   },
+   "border": {
+    "enabled": false,
+    "silhouette": false,
+    "x_offset": 0.0,
+    "y_offset": 0.0,
+    "size": 0.0,
+    "color": [
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "radius": 0.0,
+    "feather": 0.0,
+    "feather_opacity": 1.0,
+    "shadow_color": [
+     0.0,
+     0.0,
+     0.0,
+     0.5
+    ],
+    "shadow_distance": 0.0,
+    "shadow_angle": 45.0,
+    "shadow_spread": 0.0,
+    "shadow_strength": 1.0,
+    "shadow_blur": 0.0,
+    "shadow_opacity": 1.0
+   },
+   "upscale": {
+    "enabled": false,
+    "factor": 1.0,
+    "quality": 1,
+    "mode": "spatial"
+   },
+   "frame_blend": {
+    "enabled": false,
+    "mode": 0,
+    "softness": 0.5,
+    "hold": 0.0
+   },
+   "audio": {
+    "volume": 1.0,
+    "mute": false,
+    "gain_db": 0.0,
+    "eq_low": 0.0,
+    "eq_mid": 0.0,
+    "eq_high": 0.0,
+    "eq_enabled": true,
+    "eq_bands": [
+     {
+      "kind": "low_shelf",
+      "enabled": true,
+      "frequency_hz": 80.0,
+      "gain_db": 0.0,
+      "q": 0.707
+     },
+     {
+      "kind": "peaking",
+      "enabled": true,
+      "frequency_hz": 180.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "kind": "peaking",
+      "enabled": true,
+      "frequency_hz": 500.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "kind": "peaking",
+      "enabled": true,
+      "frequency_hz": 1500.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "kind": "peaking",
+      "enabled": true,
+      "frequency_hz": 4000.0,
+      "gain_db": 0.0,
+      "q": 1.0
+     },
+     {
+      "kind": "high_shelf",
+      "enabled": true,
+      "frequency_hz": 10000.0,
+      "gain_db": 0.0,
+      "q": 0.707
+     }
+    ],
+    "input_channel_start": 1
+   },
+   "user_effects": []
+  },
+  "parameter_animations": {},
+  "playback_speed": 1.0,
+  "video_playback_mode": "loop",
+  "video_loop_fade": {
+   "enabled": false,
+   "duration": 0.5
+  },
+  "video_start_policy": "auto",
+  "restart_on_take": true,
+  "pdf_page_fade_enabled": false,
+  "pdf_page_fade_duration": 0.3,
+  "trigger_on_grid_load": false,
+  "source": {
+   "type": "video",
+   "video_id": ""
+  }
+ },
+ "timeline": {
+  "version": 1,
+  "duration": 10.0,
+  "loop_mode": "once",
+  "width": 1920,
+  "height": 1080,
+  "clock": {
+   "source": "internal",
+   "rate": "fps25",
+   "drop_frame": false,
+   "start_timecode": "00:00:00:00",
+   "offset_seconds": 0.0,
+   "ltc_audio_device_id": null,
+   "mtc_port_name": null,
+   "artnet_stream": 0,
+   "lock_timeout_seconds": 0.75
+  }
+ },
+ "clip": {
+  "id": "clip1",
+  "enabled": true,
+  "start": 0,
+  "duration": 1.0,
+  "in_time": 0,
+  "audio_only": false,
+  "container_clip": false,
+  "transform": {
+   "position": [
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1
+   ],
+   "rotation": 0
+  },
+  "aspect_ratio": 0,
+  "lock_aspect_ratio": true,
+  "opacity": 1,
+  "blend_mode": "normal",
+  "fit_mode": "fit",
+  "flip": "off",
+  "playback_speed": 1,
+  "play_direction": 1,
+  "video_start_policy": "auto",
+  "parameter_animations": {},
+  "source": {}
+ }
+}

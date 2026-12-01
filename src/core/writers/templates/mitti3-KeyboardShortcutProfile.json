@@ -1,0 +1,230 @@
+{
+  "bindings" : {
+    "activateVideoOutputs" : {
+      "key" : "f",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "addBrowserCue" : {
+      "key" : "1",
+      "modifiers" : [
+        "command",
+        "shift"
+      ]
+    },
+    "addCameraCue" : {
+      "key" : "2",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "addColorGeneratorCue" : {
+      "key" : "1",
+      "modifiers" : [
+        "command",
+        "option"
+      ]
+    },
+    "addMediaCue" : {
+      "key" : "1",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "addNDICue" : {
+      "key" : "4",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "addSeparator" : {
+      "key" : "9",
+      "modifiers" : [
+        "command",
+        "shift"
+      ]
+    },
+    "addSyphonCue" : {
+      "key" : "3",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "addWindowSourceCue" : {
+      "key" : "2",
+      "modifiers" : [
+        "command",
+        "shift"
+      ]
+    },
+    "alwaysOnTop" : null,
+    "bundlePlaylist" : null,
+    "chooseThumbnailImage" : null,
+    "collapseExpandSelectedCues" : {
+      "key" : "u",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "exitTransition" : {
+      "key" : "e",
+      "modifiers" : [
+        "command",
+        "shift"
+      ]
+    },
+    "goto10" : {
+      "key" : "5",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "goto20" : {
+      "key" : "6",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "goto30" : {
+      "key" : "7",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "jumpToFirstCue" : {
+      "key" : "arrowUp",
+      "modifiers" : [
+        "option"
+      ]
+    },
+    "jumpToLastCue" : {
+      "key" : "arrowDown",
+      "modifiers" : [
+        "option"
+      ]
+    },
+    "jumpToNextCue" : {
+      "key" : "arrowDown",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "jumpToPreviousCue" : {
+      "key" : "arrowUp",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "jumpToSelectedCue" : {
+      "key" : "return",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "loopPlaylist" : {
+      "key" : "l",
+      "modifiers" : [
+        "command",
+        "shift"
+      ]
+    },
+    "lTCFollowerMode" : {
+      "key" : "0",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "mTCFollowerMode" : {
+      "key" : "9",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "nextFrame" : {
+      "key" : "arrowRight"
+    },
+    "openCountdownWebOutput" : null,
+    "panic" : {
+      "key" : "escape"
+    },
+    "pauseResumeCurrentCue" : {
+      "key" : "space"
+    },
+    "playlistPreferences" : {
+      "key" : "p",
+      "modifiers" : [
+        "command",
+        "shift"
+      ]
+    },
+    "playSelectedCue" : {
+      "key" : "return"
+    },
+    "previousFrame" : {
+      "key" : "arrowLeft"
+    },
+    "resetThumbnailToDefault" : null,
+    "resetVideoCueInOutTime" : null,
+    "rewindCurrentCue" : {
+      "key" : "r",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "setGotoOnCurrentToSelectedCue" : {
+      "key" : "g",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "setupAudioOutput" : null,
+    "setupVideoOutput" : null,
+    "setVideoCueInTimeToPlayhead" : {
+      "key" : "i",
+      "modifiers" : [
+        "command",
+        "option"
+      ]
+    },
+    "setVideoCueOutTimeToPlayhead" : {
+      "key" : "o",
+      "modifiers" : [
+        "command",
+        "option"
+      ]
+    },
+    "standaloneMode" : {
+      "key" : "8",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "toggleCueAutoScroll" : null,
+    "toggleCueInspector" : {
+      "key" : "i",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "toggleCueTotalRunTimes" : null,
+    "toggleCueTypes" : null,
+    "togglePlaylistAndTransport" : {
+      "key" : "j",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "toggleRemainingCueTime" : null,
+    "toggleRenderingFPSOnPreview" : null,
+    "toggleWaveform" : {
+      "key" : "k",
+      "modifiers" : [
+        "command"
+      ]
+    },
+    "useCurrentFrameAsThumbnail" : null
+  },
+  "kind" : "default",
+  "name" : "Default"
+}

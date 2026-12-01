@@ -1,0 +1,26 @@
+[package]
+name = "deckhand"
+version = "0.1.0"
+description = "Turn a PowerPoint deck into a show for Resolume Arena, Mitti 3 and Showmotion"
+authors = ["Allan Sargeant"]
+edition = "2021"
+license = "MIT"
+
+[lib]
+# The `_lib` suffix: on Windows the lib and bin names must differ.
+name = "deckhand_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true

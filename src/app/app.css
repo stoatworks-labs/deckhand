@@ -1,0 +1,30 @@
+:root {
+  --bg: var(--sw-paper);
+}
+body { margin: 0; background: var(--sw-paper); color: var(--sw-ink); font-family: var(--sw-font); }
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.sw-bar { display: flex; align-items: center; gap: 16px; padding: 12px 20px; }
+.sw-bar .sw-sub { margin-left: auto; }
+main { padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px; }
+.sw-card { padding: 14px 16px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row + .row { margin-top: 10px; }
+.label { min-width: 9em; color: var(--sw-muted); }
+.path { font-family: var(--sw-mono); font-size: 0.85rem; overflow-wrap: anywhere; flex: 1; min-width: 0; }
+.small { font-size: 0.85rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 24px; }
+fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+legend { font-weight: 600; margin-bottom: 6px; }
+select, input[type='number'] { font: inherit; padding: 3px 6px; border: 1px solid var(--sw-line); border-radius: var(--sw-radius-sm); background: var(--sw-card); color: var(--sw-ink); }
+input[type='number'] { width: 5em; }
+.cues { max-height: 240px; overflow: auto; border: 1px solid var(--sw-line); border-radius: var(--sw-radius-sm); margin-top: 8px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { text-align: left; padding: 4px 10px; border-bottom: 1px solid var(--sw-line); }
+th { position: sticky; top: 0; background: var(--sw-card); font-weight: 600; }
+.note { margin: 6px 0 0; font-size: 0.88rem; color: var(--sw-muted); }
+.bad { color: var(--sw-bad); margin: 8px 0 0; }
+.progress { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.progress progress { width: 240px; }
+.log { margin: 8px 0 0; padding-left: 20px; font-size: 0.85rem; color: var(--sw-muted); }
+.done { margin-top: 10px; }
+.done p { margin: 4px 0; }
