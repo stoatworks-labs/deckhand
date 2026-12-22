@@ -123,6 +123,17 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .setup(|_| {
+            // osascript is a child of this app, so the permission is deckhand's.
+            permissions::check_at_launch(&[permissions::Request::new(
+                permissions::Permission::Automation {
+                    bundle_id: "com.microsoft.Powerpoint".into(),
+                    name: "Microsoft PowerPoint".into(),
+                },
+                "Without it, deckhand cannot have PowerPoint draw the slides and no deck can be exported.",
+            )]);
+            Ok(())
+        })
         .invoke_handler(tauri::generate_handler![run_tool, home, read_file, write_file, mkdir, copy_file, remove_dir, size, exists])
         .run(tauri::generate_context!())
         .expect("error while running deckhand");

@@ -75,8 +75,8 @@ Options: `--codec h264|prores|dxv`, `--size 1920x1080`, `--fps 30`, `--mode auto
 `--transition deck|fade|cut`, `--showmotion-library DIR`. With no target flag it writes Arena and
 Mitti 3.
 
-The first export asks you to let deckhand control PowerPoint (System Settings › Privacy &
-Security › Automation). PowerPoint opens a copy of the deck in its own sandbox folder; your file
+deckhand asks to control PowerPoint the first time both are open (System Settings › Privacy &
+Security › Automation); it can't export without that. PowerPoint opens a copy of the deck in its own sandbox folder; your file
 isn't touched. If deckhand had to start PowerPoint, it quits it again afterwards.
 
 ## Limits
